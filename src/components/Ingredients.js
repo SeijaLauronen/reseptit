@@ -1,6 +1,8 @@
 import React from "react";
 import styled from "styled-components";
 import { SpeechInput } from "./Input";
+import EditIngredientForm from "../views/forms/EditIngredientForm";
+import { ScrollableFormContainer } from "../components/Container";
 
 const IngredientsWrapper = styled.div`
   display: flex;
@@ -261,82 +263,86 @@ const Ingredients = ({
                 : [];
 
             return (
+                <EditIngredientForm
+                    ingredient={tempIngredient}
+                    onSave={() => onSaveEdit(index)}
+                    onCancel={onCancelEdit}
+                    onDelete={() => onRemoveIngredient(index)}
+                    isOpen={true}
+                >
+                    <ScrollableFormContainer style={{ minHeight:"100px"}}>
+                        <EditRow key={`${item.productName || item.nickname || "ingredient"}-${index}`}>
+                            <IngredientName style={{ display: "flex", gap: 8, alignItems: "center", width: "100%" }}>
+                                <EditFields>
+                                    <AmountInput
+                                        type="text"
+                                        value={tempIngredient.amount || ""}
+                                        onChange={(e) =>
+                                            setTempIngredient(prev => ({ ...prev, amount: e.target.value }))
+                                        }
+                                        placeholder="Määrä"
+                                    />
 
-                <EditRow key={`${item.productName || item.nickname || "ingredient"}-${index}`}>
-                    <IngredientName style={{ display: "flex", gap: 8, alignItems: "center", width: "100%" }}>
-                        <EditFields>
-                            <AmountInput
-                                type="text"
-                                value={tempIngredient.amount || ""}
-                                onChange={(e) =>
-                                    setTempIngredient(prev => ({ ...prev, amount: e.target.value }))
-                                }
-                                placeholder="Määrä"
-                            />
+                                    <SearchWrap style={{ flex: 1 }}>
+                                        <SpeechInput
+                                            value={editValue}
+                                            onChange={(e) =>
+                                                setTempIngredient(prev => ({
+                                                    ...prev,
+                                                    nickname: e.target.value,
+                                                    productName: "",
+                                                    productId: "",
+                                                }))
+                                            }
+                                            placeholder="Tuote tai nimitys"
+                                        />
 
-                            <SearchWrap style={{ flex: 1 }}>
-                                <SpeechInput
-                                    value={editValue}
-                                    onChange={(e) =>
-                                        setTempIngredient(prev => ({
-                                            ...prev,
-                                            nickname: e.target.value,
-                                            productName: "",
-                                            productId: "",
-                                        }))
-                                    }
-                                    placeholder="Tuote tai nimitys"
-                                />
-
-                                {editValue && (
-                                    <SearchResults>
-                                        {filteredEditProducts.length > 0 ? (
-                                            filteredEditProducts.map((product) => (
-                                                <ProductOption
-                                                    key={product.id}
-                                                    type="button"
-                                                    onClick={() =>
-                                                        setTempIngredient(prev => ({
-                                                            ...prev,
-                                                            productId: product.id,
-                                                            productName: product.name,
-                                                            nickname: "",
-                                                        }))
-                                                    }
-                                                >
-                                                    {product.name}
-                                                </ProductOption>
-                                            ))
-                                        ) : (
-                                            <ProductOption
-                                                type="button"
-                                                onClick={async () => {
-                                                    const created = await onCreateProduct(editValue.trim());
-                                                    if (created) {
-                                                        setTempIngredient(prev => ({
-                                                            ...prev,
-                                                            productId: created.id,
-                                                            productName: created.name,
-                                                            nickname: "",
-                                                        }));
-                                                    }
-                                                }}
-                                            >
-                                                Lisää tuotteisiin: "{editValue.trim()}"
-                                            </ProductOption>
+                                        {editValue && (
+                                            <SearchResults>
+                                                {filteredEditProducts.length > 0 ? (
+                                                    filteredEditProducts.map((product) => (
+                                                        <ProductOption
+                                                            key={product.id}
+                                                            type="button"
+                                                            onClick={() =>
+                                                                setTempIngredient(prev => ({
+                                                                    ...prev,
+                                                                    productId: product.id,
+                                                                    productName: product.name,
+                                                                    nickname: "",
+                                                                }))
+                                                            }
+                                                        >
+                                                            {product.name}
+                                                        </ProductOption>
+                                                    ))
+                                                ) : (
+                                                    <ProductOption
+                                                        type="button"
+                                                        onClick={async () => {
+                                                            const created = await onCreateProduct(editValue.trim());
+                                                            if (created) {
+                                                                setTempIngredient(prev => ({
+                                                                    ...prev,
+                                                                    productId: created.id,
+                                                                    productName: created.name,
+                                                                    nickname: "",
+                                                                }));
+                                                            }
+                                                        }}
+                                                    >
+                                                        Lisää tuotteisiin: "{editValue.trim()}"
+                                                    </ProductOption>
+                                                )}
+                                            </SearchResults>
                                         )}
-                                    </SearchResults>
-                                )}
-                            </SearchWrap>
-                        </EditFields>
-                    </IngredientName>
+                                    </SearchWrap>
+                                </EditFields>
+                            </IngredientName>
 
-                    <EditActions>
-                        <button type="button" onClick={() => onSaveEdit(index)}>Tallenna</button>
-                        <button type="button" onClick={onCancelEdit}>Peru</button>
-                    </EditActions>
-
-                </EditRow>
+                        </EditRow>
+                    </ScrollableFormContainer>
+                </EditIngredientForm>
             );
         }
 

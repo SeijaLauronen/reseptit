@@ -1,6 +1,6 @@
-const programVersion = '2026-11-12: 2.389';
-const staticCacheName = 'recipe-static-2389'; 
-const dynamicCacheName = 'recipe-dynamic-2389'; // Ei välttämätön
+const programVersion = '2026-11-30: 2.390';
+const staticCacheName = 'recipe-static-2390'; 
+const dynamicCacheName = 'recipe-dynamic-2390'; // Ei välttämätön
 
 const assets = [
   '/',
